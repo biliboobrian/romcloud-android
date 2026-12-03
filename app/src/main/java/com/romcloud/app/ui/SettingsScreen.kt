@@ -88,8 +88,8 @@ fun SettingsScreen(app: RomCloudApp, canGoBack: Boolean, onBack: () -> Unit, onS
         testResult = null
         scope.launch {
             testResult = try {
-                val info = app.api.testConnection(url, key)
-                true to context.getString(R.string.connected_to, info.name, info.version)
+                val test = app.api.testConnection(url, key)
+                true to test.describe()
             } catch (e: Exception) {
                 false to (e.message ?: context.getString(R.string.connection_failed))
             }

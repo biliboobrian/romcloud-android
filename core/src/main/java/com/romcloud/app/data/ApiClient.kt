@@ -176,14 +176,20 @@ class ApiClient(private val settings: Settings, val platform: String, val device
         http.newBuilder().connectTimeout(5, TimeUnit.SECONDS).readTimeout(5, TimeUnit.SECONDS).callTimeout(6, TimeUnit.SECONDS).build()
     }
 
-    /** Teste une adresse et une clé sans modifier les paramètres enregistrés. */
-    suspend fun testConnection(serverUrl: String, apiKey: String): ServerInfo = withContext(Dispatchers.IO) {
+    /**
+     * Teste une adresse et une clé sans modifier les paramètres enregistrés ; renvoie aussi les
+     * systèmes permis à la clé (clé d'accès générée limitée à certains systèmes).
+     */
+    suspend fun testConnection(serverUrl: String, apiKey: String): ConnectionTest = withContext(Dispatchers.IO) {
         val base = Settings.normalizeUrl(serverUrl)
         if (base.toHttpUrlOrNull() == null) throw ApiException(I18n.get(R.string.err_invalid_address))
         val client = http.newBuilder().apply { interceptors().clear() }.build()
         fun call(path: String): String {
             val request = Request.Builder().url(base + path).apply {
                 header("Accept-Language", I18n.language())
+                // Clé d'accès générée : refusée sans l'identifiant de l'appareil.
+                header("X-RomCloud-Platform", platform)
+                header("X-RomCloud-Device-Id", deviceId)
                 if (apiKey.isNotBlank()) header("Authorization", "Bearer ${apiKey.trim()}")
             }.build()
             return client.newCall(request).execute().use { response ->
@@ -193,8 +199,8 @@ class ApiClient(private val settings: Settings, val platform: String, val device
             }
         }
         val info = json.decodeFromString<ServerInfo>(call("/api/info"))
-        call("/api/status")
-        info
+        val status = call("/api/status")
+        ConnectionTest(info, runCatching { json.decodeFromString<ServerStatus>(status) }.getOrNull()?.access)
     }
 
     suspend fun systemsRaw(): String = get("/api/systems")

@@ -1,6 +1,7 @@
 package com.romcloud.app.data
 
 import androidx.annotation.StringRes
+import com.romcloud.app.I18n
 import com.romcloud.core.R
 import kotlinx.serialization.Serializable
 import kotlin.math.roundToInt
@@ -11,6 +12,31 @@ data class ServerInfo(
     val version: String,
     val authRequired: Boolean = false,
 )
+
+/** Système permis à la clé utilisée (clé d'accès limitée à certains systèmes). */
+@Serializable
+data class AccessSystem(val id: String, val name: String)
+
+/** Accès de la clé utilisée (/api/status) : [systems] null -> tous les systèmes. */
+@Serializable
+data class KeyAccess(val systems: List<AccessSystem>? = null)
+
+@Serializable
+data class ServerStatus(val access: KeyAccess? = null)
+
+/**
+ * Résultat du test de connexion : serveur joint et accès de la clé ([access] null : serveur d'une
+ * version qui ne le dit pas).
+ */
+data class ConnectionTest(val info: ServerInfo, val access: KeyAccess?) {
+    /** « Connecté à RomCloud 1.107.0 », puis les systèmes permis à la clé. */
+    fun describe(): String {
+        val connected = I18n.get(R.string.connected_to, info.name, info.version)
+        val access = access ?: return connected
+        val systems = access.systems ?: return connected + "\n" + I18n.get(R.string.access_all_systems)
+        return connected + "\n" + I18n.get(R.string.access_limited_systems, systems.size, systems.joinToString(", ") { it.name })
+    }
+}
 
 /** Modèle d'émulateur au format Daijishou (lancement via arguments « am start »). */
 @Serializable

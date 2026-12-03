@@ -178,6 +178,8 @@
 
     <!-- Paramètres -->
     <string name="connected_to">Connected to %1$s %2$s</string>
+    <string name="access_all_systems">Access: all systems</string>
+    <string name="access_limited_systems">Access limited to %1$d systems: %2$s</string>
     <string name="connection_failed">Connection failed</string>
     <string name="settings_server">RomCloud server</string>
     <string name="server_address">Server address</string>
