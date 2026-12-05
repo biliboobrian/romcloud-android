@@ -3,6 +3,7 @@ package com.romcloud.app.ui
 import com.romcloud.app.data.ExternalEmulatorFiles
 import com.romcloud.app.data.MediaUrl
 import com.romcloud.app.data.MediaSize
+import com.romcloud.app.data.backdrop
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import android.app.Activity
@@ -233,7 +234,7 @@ fun GameDetailScreen(
                 },
             ) {
                 val background = MaterialTheme.colorScheme.background
-                (mediaUrl(game, "screenshot", MediaSize.MEDIUM) ?: mediaUrl(game, "boxart", MediaSize.MEDIUM))?.let { url ->
+                mediaUrl.backdrop(game)?.let { url ->
                     AsyncImage(
                         model = url,
                         contentDescription = null,

@@ -39,9 +39,9 @@ fun carouselRows(games: List<Game>, downloaded: Set<Long>, labels: RowLabels = R
     return rows
 }
 
-/** Jeu mis en avant : de préférence un jeu téléchargé avec capture, sinon le plus récent illustré. */
+/** Jeu mis en avant : de préférence un jeu téléchargé avec image de fond ou capture, sinon le plus récent illustré. */
 fun pickFeatured(games: List<Game>, downloaded: Set<Long>): Game? =
-    games.filter { it.hasScreenshot && it.id in downloaded }.maxByOrNull { it.addedAt }
-        ?: games.filter { it.hasScreenshot }.maxByOrNull { it.addedAt }
+    games.filter { (it.hasBackground || it.hasScreenshot) && it.id in downloaded }.maxByOrNull { it.addedAt }
+        ?: games.filter { it.hasBackground || it.hasScreenshot }.maxByOrNull { it.addedAt }
         ?: games.filter { it.hasBoxart }.maxByOrNull { it.addedAt }
         ?: games.firstOrNull()

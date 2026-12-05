@@ -4,6 +4,7 @@ package com.romcloud.tv
 
 import com.romcloud.app.data.MediaUrl
 import com.romcloud.app.data.MediaSize
+import com.romcloud.app.data.backdrop
 import android.app.Activity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -146,7 +147,7 @@ fun TvGamesScreen(
     }
 
     Box(Modifier.fillMaxSize()) {
-        Backdrop(featured?.let { mediaUrl(it, "screenshot", MediaSize.MEDIUM) ?: mediaUrl(it, "boxart", MediaSize.MEDIUM) }, alignment = Alignment.TopCenter)
+        Backdrop(featured?.let { mediaUrl.backdrop(it) }, alignment = Alignment.TopCenter)
 
         Column(Modifier.fillMaxSize()) {
             // Barre du haut : nom du système à gauche, filtres et actions à droite.

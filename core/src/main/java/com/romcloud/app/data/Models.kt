@@ -172,6 +172,8 @@ data class Game(
     val details: GameDetails = GameDetails(),
     val hasBoxart: Boolean = false,
     val hasScreenshot: Boolean = false,
+    /** Image de fond scrapée (fanart, « hero » de Steam) : média « background » ; absente d'un ancien serveur. */
+    val hasBackground: Boolean = false,
     /** Nombre de captures d'écran (1 à 4) ; absent d'un serveur d'avant les 4 captures. */
     val screenshotCount: Int? = null,
     val addedAt: String = "",

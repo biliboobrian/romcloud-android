@@ -100,7 +100,11 @@ class ApiClient(private val settings: Settings, val platform: String, val device
      * [MediaSize.MEDIUM] : fiche et fond d'écran), sinon l'original.
      */
     fun mediaUrl(game: Game, type: String, size: String? = null): String? {
-        val has = if (type == "boxart") game.hasBoxart else type in game.screenshotTypes
+        val has = when (type) {
+            "boxart" -> game.hasBoxart
+            "background" -> game.hasBackground
+            else -> type in game.screenshotTypes
+        }
         if (!has || settings.config.value.serverUrl.isBlank()) return null
         val sized = size?.let { "&size=$it" }.orEmpty()
         return url("/api/games/${game.id}/media/$type?v=${game.updatedAt}$sized")
@@ -230,3 +234,10 @@ object MediaSize {
 
 /** Adresse d'une image d'un jeu : jeu, type (« boxart », « screenshot »…), taille ([MediaSize], null : original). */
 typealias MediaUrl = (game: Game, type: String, size: String?) -> String?
+
+/**
+ * Image de fond d'un jeu (bannière, fiche) : son image de fond scrapée (fanart, en grand), sinon sa
+ * première capture, sinon sa jaquette.
+ */
+fun MediaUrl.backdrop(game: Game): String? =
+    this(game, "background", null) ?: this(game, "screenshot", MediaSize.MEDIUM) ?: this(game, "boxart", MediaSize.MEDIUM)

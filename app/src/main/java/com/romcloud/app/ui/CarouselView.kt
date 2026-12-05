@@ -4,6 +4,7 @@ import androidx.compose.foundation.gestures.snapping.SnapPosition
 import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
 import com.romcloud.app.data.MediaUrl
 import com.romcloud.app.data.MediaSize
+import com.romcloud.app.data.backdrop
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.foundation.border
 import androidx.compose.runtime.getValue
@@ -107,7 +108,7 @@ fun GamesCarousel(
         featured?.let { game ->
             HeroBanner(
                 game = game,
-                backgroundUrl = mediaUrl(game, "screenshot", MediaSize.MEDIUM) ?: mediaUrl(game, "boxart", MediaSize.MEDIUM),
+                backgroundUrl = mediaUrl.backdrop(game),
                 coverUrl = mediaUrl(game, "boxart", MediaSize.THUMB),
                 status = statusOf(game),
                 canResume = canResume(game),
