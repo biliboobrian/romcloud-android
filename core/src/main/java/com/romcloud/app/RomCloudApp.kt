@@ -10,8 +10,11 @@ import android.app.Activity
 import android.content.pm.PackageManager
 import android.os.Build
 import android.widget.Toast
-import coil.ImageLoader
-import coil.ImageLoaderFactory
+import coil3.ImageLoader
+import coil3.PlatformContext
+import coil3.SingletonImageLoader
+import coil3.network.okhttp.OkHttpNetworkFetcherFactory
+import coil3.request.crossfade
 import com.romcloud.app.data.Account
 import com.romcloud.app.data.ApiClient
 import com.romcloud.app.data.ApkInstaller
@@ -43,7 +46,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 
-class RomCloudApp : Application(), ImageLoaderFactory {
+class RomCloudApp : Application(), SingletonImageLoader.Factory {
 
     val appScope = CoroutineScope(SupervisorJob())
 
@@ -257,12 +260,12 @@ class RomCloudApp : Application(), ImageLoaderFactory {
 
     /**
      * Coil partage le client OkHttp (et donc la clé d'API) pour charger les jaquettes. Leurs adresses
-     * changent avec le jeu (?v=…) : le cache disque est utilisé sans revalidation, donc aussi hors ligne.
+     * changent avec le jeu (?v=…) : le cache disque est utilisé sans revalidation (Coil 3 ignore les
+     * en-têtes de cache par défaut), donc aussi hors ligne.
      */
-    override fun newImageLoader(): ImageLoader =
-        ImageLoader.Builder(this)
-            .okHttpClient(api.http)
-            .respectCacheHeaders(false)
+    override fun newImageLoader(context: PlatformContext): ImageLoader =
+        ImageLoader.Builder(context)
+            .components { add(OkHttpNetworkFetcherFactory(callFactory = { api.http })) }
             .crossfade(true)
             .build()
 }

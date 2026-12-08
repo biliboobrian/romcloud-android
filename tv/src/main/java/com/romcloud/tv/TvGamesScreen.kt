@@ -56,7 +56,7 @@ import androidx.tv.material3.FilterChip
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
-import coil.compose.AsyncImage
+import coil3.compose.AsyncImage
 import com.romcloud.app.launch.PendingLaunch
 import com.romcloud.app.data.DownloadState
 import com.romcloud.app.data.Game

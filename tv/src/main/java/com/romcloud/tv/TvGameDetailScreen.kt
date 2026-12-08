@@ -70,7 +70,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
-import coil.compose.AsyncImage
+import coil3.compose.AsyncImage
 import com.romcloud.app.netplay.Together
 import com.romcloud.app.ui.togetherIcon
 import com.romcloud.app.data.DownloadState

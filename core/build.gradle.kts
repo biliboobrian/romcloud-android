@@ -52,6 +52,7 @@ dependencies {
     api(libs.kotlinx.serialization.json)
     api(libs.okhttp)
     api(libs.coil.compose)
+    implementation(libs.coil.network.okhttp)
     implementation(libs.xz)
     implementation(variantOf(libs.zstd.jni) { artifactType("aar") })
     implementation(project(":libretrodroid"))
